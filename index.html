@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Feliç any amor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Dancing+Script:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Paleta rosa pastel soft i premium */
+    --blush: #FBEDF0;
+    --blush-deep: #F6DEE4;
+    --cream: #FFFDFD;
+    --rose: #E29CB2;
+    --rose-deep: #C7748E;
+    --mauve: #B0738C;
+    --ink: #5A4B51;
+    --ink-soft: #8B747E;
+    --gold: #D4AF37;
+    --gold-soft: #E5C48E;
+    --line: rgba(199, 116, 142, 0.18);
+    --shadow: rgba(176, 115, 140, 0.15);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: radial-gradient(120% 120% at 50% 0%, #FFF5F7 0%, #FBEDF0 50%, #F5D3DB 100%);
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- fons decoratiu (esferes difuminades) ---------- */
+  .bg-blob {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.45;
+    pointer-events: none;
+    animation: blobFloat 20s infinite alternate ease-in-out;
+  }
+  .bg-blob-1 {
+    background: #FFD3DD;
+    top: -150px;
+    left: -150px;
+  }
+  .bg-blob-2 {
+    background: #FFE3D1;
+    bottom: -150px;
+    right: -150px;
+    animation-delay: -5s;
+  }
+  @keyframes blobFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, 30px) scale(1.15); }
+  }
+
+  /* ---------- contenidor mòbil per a desktop ---------- */
+  #phone-container {
+    position: relative;
+    width: 393px;
+    height: 852px;
+    border-radius: 46px;
+    border: 12px solid #4a3e43;
+    background: var(--cream);
+    box-shadow: 
+      0 25px 60px -15px rgba(90, 75, 81, 0.35),
+      0 0 0 3px rgba(255, 255, 255, 0.4),
+      inset 0 0 10px rgba(0,0,0,0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    transition: all 0.3s ease;
+  }
+
+  /* Dynamic Island (només visible a desktop) */
+  #phone-container::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 28px;
+    background: #4a3e43;
+    border-radius: 20px;
+    z-index: 100;
+  }
+
+  /* Adaptació real per a pantalles mòbils */
+  @media (max-width: 500px) {
+    #phone-container {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    #phone-container::before {
+      display: none;
+    }
+  }
+
+  /* ---------- escenari ---------- */
+  #stage {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px 40px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.8s;
+    z-index: 1;
+  }
+  .screen.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    z-index: 2;
+  }
+  .screen.leaving {
+    opacity: 0;
+    transform: translateY(-20px);
+    z-index: 1;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+  .screen { scrollbar-width: none; }
+
+  .inner {
+    width: 100%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    z-index: 3;
+  }
+
+  /* ---------- animació de cascada (staggered delay) ---------- */
+  .screen .inner > * {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .screen.active .inner > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .screen.active .inner > *:nth-child(1) { transition-delay: 0.1s; }
+  .screen.active .inner > *:nth-child(2) { transition-delay: 0.22s; }
+  .screen.active .inner > *:nth-child(3) { transition-delay: 0.34s; }
+  .screen.active .inner > *:nth-child(4) { transition-delay: 0.46s; }
+  .screen.active .inner > *:nth-child(5) { transition-delay: 0.58s; }
+  .screen.active .inner > *:nth-child(6) { transition-delay: 0.7s; }
+  .screen.active .inner > *:nth-child(7) { transition-delay: 0.82s; }
+
+  /* ---------- tipografia ---------- */
+  .eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: .4em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    padding-left: .4em;
+    margin: 0;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.1;
+    margin: 0;
+    color: var(--mauve);
+    letter-spacing: .01em;
+  }
+  .h1-xl { font-size: clamp(38px, 10vw, 48px); }
+  .h1-lg { font-size: clamp(30px, 8.5vw, 40px); }
+  
+  p.body {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink);
+    margin: 0;
+    letter-spacing: .01em;
+  }
+  .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--rose-deep);
+    margin: 0;
+    padding: 0 10px;
+    border-left: 2px solid var(--rose);
+  }
+  .script {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 600;
+    font-size: clamp(23px, 6.5vw, 29px);
+    line-height: 1.35;
+    color: var(--rose-deep);
+    margin: 0;
+    text-align: center;
+  }
+  .note {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--ink-soft);
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  /* ---------- separadors florals ---------- */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 220px;
+    color: var(--rose);
+    opacity: 0.8;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, var(--line), transparent);
+  }
+  .divider svg { width: 18px; height: 18px; }
+
+  /* ---------- imatges i collages ---------- */
+  .photo {
+    width: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 14px 30px -10px var(--shadow);
+    background: var(--cream);
+    border: 5px solid #fff;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.5s ease;
+  }
+  .photo.loaded {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .photo.single { max-width: 260px; aspect-ratio: 3/4; }
+  .photo.hero { max-width: 240px; aspect-ratio: 3/4; object-position: left center; }
+  .photo.poster { max-width: 270px; aspect-ratio: 3/4; }
+
+  /* Collages de fotos inclinades tipus "polaroid damunt la taula" */
+  .photo-row {
+    display: flex;
+    gap: 14px;
+    width: 100%;
+    justify-content: center;
+    padding: 10px 0 15px;
+  }
+  .photo-row .photo {
+    flex: 1;
+    aspect-ratio: 3/4;
+    min-width: 0;
+    border-width: 4px;
+    border-radius: 12px;
+  }
+  /* Inclinacions per a efecte collage */
+  .photo-row .photo:nth-child(1) { transform: rotate(-5deg) translateY(4px); }
+  .photo-row .photo:nth-child(2) { transform: scale(1.08) translateY(-6px); z-index: 5; }
+  .photo-row .photo:nth-child(3) { transform: rotate(5deg) translateY(4px); }
+
+  .photo-row .photo.loaded:hover {
+    transform: scale(1.15) translateY(-8px) rotate(0deg);
+    z-index: 10;
+    box-shadow: 0 18px 35px -8px rgba(106, 83, 92, 0.3);
+  }
+
+  /* Fallback d'imatge no trobada */
+  .img-missing {
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--rose-deep);
+    background: repeating-linear-gradient(45deg, #FFF0F3, #FFF0F3 10px, #FFE2E7 10px, #FFE2E7 20px);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-align: center;
+    padding: 20px;
+    border: 2px dashed var(--rose);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 250px;
+  }
+  .img-missing::before { content: "🌸"; font-size: 26px; }
+
+  /* ---------- entrades (tiquet interactiu) ---------- */
+  .ticket-btn {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    width: 100%;
+    max-width: 270px;
+    display: block;
+    position: relative;
+    outline: none;
+    border-radius: 16px;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+  }
+  .ticket-btn:hover {
+    transform: scale(1.04) rotate(-1deg);
+  }
+  .ticket-btn:active {
+    transform: scale(0.97);
+  }
+  .ticket-btn .photo {
+    margin: 0;
+    border: 6px solid #fff;
+  }
+  .ticket-hint {
+    position: absolute;
+    left: 50%;
+    bottom: -15px;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px -5px var(--rose-deep);
+    animation: pulseHint 2s infinite ease-in-out;
+  }
+  @keyframes pulseHint {
+    0%, 100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 0.95; }
+    50% { transform: translateX(-50%) translateY(-4px) scale(1.03); opacity: 1; box-shadow: 0 12px 25px -5px var(--rose-deep); }
+  }
+
+  /* ---------- botons generals ---------- */
+  .btn {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+    border: none;
+    padding: 15px 32px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px -10px var(--rose-deep);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s, filter 0.3s;
+    position: relative;
+    overflow: hidden;
+    outline: none;
+  }
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+    transform: translateX(-120%);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -10px var(--rose-deep);
+    filter: brightness(1.04);
+  }
+  .btn:hover::after {
+    transform: translateX(120%);
+    transition: transform 1.2s ease-in-out;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  /* boto enrere */
+  .back {
+    position: absolute;
+    top: 50px;
+    left: 20px;
+    z-index: 90;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(255, 253, 253, 0.85);
+    backdrop-filter: blur(8px);
+    color: var(--rose-deep);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 300;
+    transition: transform 0.2s, background-color 0.2s, opacity 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    outline: none;
+  }
+  .back:active { transform: scale(0.9); }
+  .back.show { display: flex; }
+
+  /* dots de progrés de petons/flors */
+  .progress {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 90;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--line);
+    transition: all 0.4s ease;
+  }
+  .dot.on {
+    background: var(--rose);
+    transform: scale(1.4);
+  }
+
+  /* ---------- pètals caient i particles interactives ---------- */
+  #petals {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    top: -50px;
+    will-change: transform;
+    opacity: 0;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-50px) translateX(0) rotate(0deg) scale(0.8); opacity: 0; }
+    10% { opacity: 0.85; }
+    90% { opacity: 0.85; }
+    100% { transform: translateY(900px) translateX(var(--drift)) rotate(360deg) scale(1); opacity: 0; }
+  }
+
+  #particles-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+  .click-particle {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    user-select: none;
+    will-change: transform, opacity;
+  }
+  @keyframes burst {
+    0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--rot)); opacity: 0; }
+  }
+
+  /* ---------- decoracions florals fixes de fons ---------- */
+  .corner-flower {
+    position: absolute;
+    color: var(--rose-deep);
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 0;
+    width: 140px;
+    height: 140px;
+  }
+  .flower-tl { top: -10px; left: -10px; transform: rotate(15deg); }
+  .flower-br { bottom: -10px; right: -10px; transform: rotate(195deg); }
+
+  /* ---------- element prime: llenç de pintura interactiu ---------- */
+  .canvas-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .canvas-frame {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 4/3;
+    border-radius: 18px;
+    border: 7px solid #fff;
+    box-shadow: 
+      0 16px 36px -12px var(--shadow),
+      0 3px 6px rgba(0,0,0,0.06);
+    overflow: hidden;
+    background: #e5dde0;
+  }
+  #final-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%) blur(10px);
+    opacity: 0.25;
+    transform: scale(0.94);
+    transition: filter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  #final-photo.celebrate {
+    animation: photoPulse 3s infinite ease-in-out;
+  }
+  @keyframes photoPulse {
+    0%, 100% { box-shadow: 0 0 0 0px rgba(226, 156, 178, 0); transform: scale(1); }
+    50% { box-shadow: 0 0 25px 5px rgba(226, 156, 178, 0.6); transform: scale(1.03); }
+  }
+
+  .canvas-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    background: rgba(226, 156, 178, 0.09);
+    padding: 6px 14px;
+    border-radius: 99px;
+  }
+  .progress-brush {
+    animation: brushShake 1.5s infinite alternate ease-in-out;
+  }
+  @keyframes brushShake {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(20deg); }
+  }
+
+  /* la quadrícula de 9 targetes de colors */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin-top: 8px;
+    perspective: 1000px;
+  }
+  .swatch-card {
+    height: 110px;
+    cursor: pointer;
+    perspective: 1000px;
+  }
+  .swatch-card.wide {
+    grid-column: 1 / -1;
+    height: 85px;
+  }
+  .swatch-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+    transform-style: preserve-3d;
+  }
+  .swatch-card.flipped .swatch-inner {
+    transform: rotateY(180deg);
+  }
+  
+  .swatch-front, .swatch-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    box-shadow: 0 8px 18px -6px var(--shadow);
+  }
+  
+  .swatch-front {
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .swatch-front .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .swatch-front::after {
+    content: "🖌️";
+    font-size: 12px;
+    opacity: 0.65;
+  }
+  
+  .swatch-back {
+    background: #FFFDFD;
+    color: var(--ink);
+    transform: rotateY(180deg);
+    border: 2px dashed var(--line);
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 400;
+    padding: 10px;
+    justify-content: center;
+  }
+
+  /* Traç de pinzell animat sobre el títol */
+  .brush-title { position: relative; display: inline-block; }
+  .brush-stroke {
+    position: absolute;
+    left: -5%;
+    bottom: 4px;
+    width: 0;
+    height: 38%;
+    background: linear-gradient(90deg, rgba(226, 156, 178, 0.45), rgba(226, 156, 178, 0.15));
+    border-radius: 6px;
+    z-index: -1;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .screen.active .brush-stroke {
+    width: 110%;
+    transition-delay: 0.5s;
+  }
+
+  /* Missatge final romàntic tancat */
+  .final-letter {
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 1.2s ease;
+    margin-top: 10px;
+  }
+  .final-letter.show {
+    max-height: 250px;
+    opacity: 1;
+  }
+  .final-letter .card-wrapper {
+    background: linear-gradient(135deg, #FFFDFD 0%, #FBEDF0 100%);
+    border: 1px solid var(--line);
+    padding: 18px;
+    border-radius: 20px;
+    box-shadow: 0 12px 25px -10px var(--shadow);
+  }
+
+  /* reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+    .screen { transition: opacity 0.3s ease; }
+    #petals { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Elements interactius del cursor -->
+<div id="particles-overlay" aria-hidden="true"></div>
+
+<!-- Fons decoratiu de disseny per a escriptori -->
+<div class="bg-blob bg-blob-1"></div>
+<div class="bg-blob bg-blob-2"></div>
+
+<!-- Telèfon mòbil enquadrat -->
+<div id="phone-container">
+  
+  <!-- Capa de pètals caient -->
+  <div id="petals" aria-hidden="true"></div>
+  
+  <!-- Botó Enrere -->
+  <button class="back" id="back" aria-label="Enrere">‹</button>
+  
+  <!-- Escenari de pàgines -->
+  <div id="stage">
+
+    <!-- 1 · INICI -->
+    <section class="screen" data-screen="0">
+      <div class="inner">
+        <p class="eyebrow">una història nostra</p>
+        <h1 class="h1-xl">Feliç any,<br>amor!</h1>
+        <img class="photo hero" data-src="PrimeraImangen.png" src="" alt="Primera imatge de fons">
+        <p class="script">Gràcies per fer-me tan feliç,<br>gràcies per canviar-me la vida.</p>
+        <button class="btn" data-go="1">Et vull dir algo</button>
+      </div>
+    </section>
+
+    <!-- 2 · CARTA / DECISIÓ -->
+    <section class="screen" data-screen="1">
+      <div class="inner">
+        <div class="divider">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 5c1.2-2 4-2 4 .6 2.6-.8 3.4 1.8 1.4 3 2.2.9 1.3 3.7-1 3.3.9 2.1-1.6 3.4-3 1.6-.3 2.4-3 2.4-3.8 0-.8-2.7-1.1-3.4-1.6 1.4-2.3.1-3.3-1.6-2.4 1-3.4-1.8-4.6-3-3z"/>
+            <circle cx="12" cy="12" r="2" fill="#fff" opacity=".6"/>
+          </svg>
+        </div>
+        <p class="script" style="margin-top: 10px;">Avui fa un any que vem prendre la millor decisió de les nostres vides sense saber-ho.</p>
+        <p class="script">Ara que ja ho sabem, no vull deixar de celebrar la sort que tenim ni un instant així que he pensat en algunes de les coses que més feliços ens fan.</p>
+        <button class="btn" data-go="2" style="margin-top: 15px;">si vols pots seguir-me</button>
+      </div>
+    </section>
+
+    <!-- 3 · VIATGE / TREN -->
+    <section class="screen" data-screen="2">
+      <div class="inner">
+        <p class="eyebrow">primera parada</p>
+        <h1 class="h1-lg">Ens anem<br>a Madrid!</h1>
+        <p class="note">Dijous 17 SET</p>
+        <div class="photo-row">
+          <img class="photo" data-src="Tren1.JPG" src="" alt="Tren part 1">
+          <img class="photo" data-src="Tren2.png" src="" alt="Tren part 2">
+          <img class="photo" data-src="Tren3.png" src="" alt="Tren part 3">
+        </div>
+        <button class="btn" data-go="3">Algú té una sorpresa per tu</button>
+      </div>
+    </section>
+
+    <!-- 4 · ENTRADES -->
+    <section class="screen" data-screen="3">
+      <div class="inner">
+        <p class="script">L'abueli ens acull a casa seva<br>i sembla que té algo per tu.</p>
+        <button class="ticket-btn" data-go="4" aria-label="Prem per obrir les entrades" id="entradas-ticket-btn">
+          <img class="photo" data-src="Entradas.png" src="" alt="Entrades per al festival">
+          <span class="ticket-hint">Clica a les entrades per veure-ho</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5 · FESTIVAL -->
+    <section class="screen" data-screen="4">
+      <div class="inner">
+        <p class="eyebrow">benvinguda al</p>
+        <h1 class="h1-lg">Jardín de<br>las Delicias</h1>
+        <img class="photo poster" data-src="CartelViernes.png" src="" alt="Cartell del festival">
+        <p class="quote">«Me dan pabor los chicles que se quedan sin sabor, pero y si no... .»</p>
+        <button class="btn" data-go="5">Veure més</button>
+      </div>
+    </section>
+
+    <!-- 6 · CAP DE SETMANA / DIVA -->
+    <section class="screen" data-screen="5">
+      <div class="inner">
+        <p class="eyebrow">i això només comença</p>
+        <h1 class="h1-lg">I el dissabte<br>i el diumenge<br>el dibuixem junts</h1>
+        <div class="photo-row">
+          <img class="photo" data-src="diva1.png" src="" alt="Diva part 1">
+          <img class="photo" data-src="diva2.png" src="" alt="Diva part 2">
+          <img class="photo" data-src="diva3.png" src="" alt="Diva part 3">
+        </div>
+        <button class="btn" data-go="6">Aquí tens el pinzell 🖌️</button>
+      </div>
+    </section>
+
+    <!-- 7 · EL LLENÇ INTERACTIU (PRIME FEATURE) -->
+    <section class="screen" data-screen="6">
+      <div class="inner" style="gap: 15px;">
+        <p class="eyebrow">la nostra paleta</p>
+        <h1 class="h1-lg brush-title" id="canvas-title">El llenç és nostre<span class="brush-stroke"></span></h1>
+        
+        <!-- Marc del llenç final interactiu -->
+        <div class="canvas-container">
+          <div class="canvas-frame">
+            <img id="final-photo" data-src="fotofinal.png" src="" alt="La nostra foto final de record">
+          </div>
+          <div class="canvas-progress">
+            <span class="progress-brush">🎨</span>
+            <span id="canvas-progress-text">Pinta el llenç: 0/9 completat</span>
+          </div>
+        </div>
+
+        <!-- Graella interactiva de targetes 3D -->
+        <div class="palette-grid" id="grid">
+          
+          <!-- Targeta 1 -->
+          <div class="swatch-card" data-index="1">
+            <div class="swatch-inner">
+              <div class="swatch-front" style="background: #F4B8C8;">
+                <span class="num">1</span>
+              </div>
+              <div class="swatch-back">
+                <span>Dissabte repetim Jardín de las Delicias 🌸</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Targeta 2 -->
+          <div class="swatch-card" data-index="2">
+            <div class="swatch-inner">
+              <div class="swatch-front" style="background: #F8CDB6;">
+                <span class="num">2</span>
+              </div>
+              <div class="swatch-back">
+                <span>Visites especials: Marita, Mery, Iza… 💕</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Targeta 3 -->
+          <div class="swatch-card" data-index="3">
+            <div class="swatch-inner">
+              <div class="swatch-front" style="background: #E6C3E2;">
+                <span class="num">3</span>
+              </div>
+              <div class="swatch-back">
+                <span>Plans amb la family: abueli, cosins, tietes… 🏠</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Targeta 4 -->
+          <div class="swatch-card" data-index="4">
+            <div class="swatch-inner">
+              <div class="swatch-front" style="background: #F3C2B4;">
+                <span class="num">4</span>
+              </div>
+              <div class="swatch-back">
+                <span>Visita museu Reina Sofía o el Prado 🖼️</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Targeta 5 -->
+          <div class="swatch-card" data-index="5">
+            <div class="swatch-inner">
+              <div class="swatch-front" style="background: #D9C7EC;">
+                <span class="num">5</span>
+              </div>
+              <div class="swatch-back">
+                <span>Sopars i dinars a restaurants romàntics 🍷</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Targeta 6 -->
+          <div class="swatch-card" data-index="6">
+            <div class="swatch-inner">
+              <div class="swatch-front" style="background: #FAD0DA;">
+                <span class="num">6</span>
+              </div>
+              <div class="swatch-back">
+                <span>Runnings per la Casa de Campo 🏃‍♀️</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Targeta 7 -->
+          <div class="swatch-card" data-index="7">
+            <div class="swatch-inner">
+              <div class="swatch-front" style="background: #F0B9C9;">
+                <span class="num">7</span>
+              </div>
+              <div class="swatch-back">
+                <span>Ens perdem per Madrid 🗺️</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Targeta 8 -->
+          <div class="swatch-card" data-index="8">
+            <div class="swatch-inner">
+              <div class="swatch-front" style="background: #FBDCC2;">
+                <span class="num">8</span>
+              </div>
+              <div class="swatch-back">
+                <span>Compritas per Las Rozas Village o prime llocs de roba 🛍️</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Targeta 9 Ampliada -->
+          <div class="swatch-card wide" data-index="9">
+            <div class="swatch-inner">
+              <div class="swatch-front" style="background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);">
+                <span class="num">9</span>
+              </div>
+              <div class="swatch-back" style="border-style: solid; border-color: var(--rose);">
+                <span style="font-weight: 500; color: var(--rose-deep);">Tot el que ens puguem imaginar ✨</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Missatge final tancat per defecte -->
+        <div id="final-message" class="final-letter">
+          <div class="card-wrapper">
+            <p class="script" style="font-size: 20px; line-height: 1.45;">
+              T'estimo molt, amor.<br>
+              Per molts anys més dibuixant la nostra vida junts. 🌸💖
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  
+  <!-- Punts discret de progrés de pàgina inferior -->
+  <div class="progress" id="progress-dots" aria-hidden="true"></div>
+
+  <!-- Flors decoratives fixes als cantons inferiors del mòbil -->
+  <svg class="corner-flower flower-tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4 4 4 0 0 0 4-4Z"/><path d="M12 22a4 4 0 0 0 4-4 4 4 0 0 0-4 4Z"/><path d="M22 12a4 4 0 0 0-4-4 4 4 0 0 0 4 4Z"/><path d="M2 12a4 4 0 0 0 4 4 4 4 0 0 0-4-4Z"/><path d="M12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/><path d="M12 12a2 2 0 1 0-4 0 2 2 0 0 0 4 0Z"/><path d="M12 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/></svg>
+  <svg class="corner-flower flower-br" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4 4 4 0 0 0 4-4Z"/><path d="M12 22a4 4 0 0 0 4-4 4 4 0 0 0-4 4Z"/><path d="M22 12a4 4 0 0 0-4-4 4 4 0 0 0 4 4Z"/><path d="M2 12a4 4 0 0 0 4 4 4 4 0 0 0-4-4Z"/><path d="M12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/><path d="M12 12a2 2 0 1 0-4 0 2 2 0 0 0 4 0Z"/><path d="M12 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/></svg>
+
+</div>
+
+<script>
+(function(){
+  const screens = Array.from(document.querySelectorAll('.screen'));
+  const backBtn = document.getElementById('back');
+  const progressContainer = document.getElementById('progress-dots');
+  let currentScreenIndex = 0;
+  const history = [];
+
+  // Punts de progrés de navegació
+  screens.forEach(() => {
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    progressContainer.appendChild(dot);
+  });
+  const dots = Array.from(progressContainer.children);
+
+  function updateChrome() {
+    dots.forEach((dot, idx) => dot.classList.toggle('on', idx === currentScreenIndex));
+    backBtn.classList.toggle('show', currentScreenIndex > 0);
+  }
+
+  // ---------- Carregador intel·ligent d'imatges (Lazy Loading + fallbacks de format/extensió) ----------
+  const EXTS = ['png', 'jpg', 'jpeg', 'JPG', 'PNG', 'webp', 'heic', 'HEIC', 'heif', 'HEIF'];
+
+  function loadImagesForScreen(idx) {
+    const screen = screens[idx];
+    if (!screen) return;
+    
+    screen.querySelectorAll('img[data-src]').forEach(img => {
+      // Si ja s'ha carregat del tot correctament, no fer res
+      if (img.src && img.src !== window.location.href && img.dataset.loaded === 'true') return;
+      
+      const preferredSrc = img.getAttribute('data-src');
+      const lastDotIndex = preferredSrc.lastIndexOf('.');
+      const baseName = preferredSrc.substring(0, lastDotIndex);
+      const originalExt = preferredSrc.substring(lastDotIndex + 1);
+      
+      // Provar de carregar la font directa per defecte
+      tryLoad(img, preferredSrc, baseName, originalExt, 0);
+    });
+  }
+
+  function tryLoad(img, src, base, originalExt, extIdx) {
+    const tempImg = new Image();
+    
+    tempImg.onload = () => {
+      img.src = src;
+      img.dataset.loaded = 'true';
+      img.classList.add('loaded');
+    };
+    
+    tempImg.onerror = () => {
+      // Filtrem les extensions fallbacks per no tornar a comprovar la preferida
+      const fallbacks = EXTS.filter(e => e !== originalExt);
+      
+      if (extIdx < fallbacks.length) {
+        const nextExt = fallbacks[extIdx];
+        const nextSrc = base + '.' + nextExt;
+        tryLoad(img, nextSrc, base, originalExt, extIdx + 1);
+      } else {
+        // Si cap extensió funciona, pintem el quadre buit amb text explicatiu
+        if (img.dataset.loaded !== 'true') {
+          const fallbackDiv = document.createElement('div');
+          fallbackDiv.className = img.className + ' img-missing';
+          fallbackDiv.innerHTML = `<span>${base}</span>`;
+          if (img.parentNode) {
+            img.replaceWith(fallbackDiv);
+          }
+        }
+      }
+    };
+    
+    tempImg.src = src;
+  }
+
+  function showScreen(idx, push = true) {
+    if (idx === currentScreenIndex) return;
+    const prevScreen = screens[currentScreenIndex];
+    const targetScreen = screens[idx];
+    
+    if (push) history.push(currentScreenIndex);
+    
+    prevScreen.classList.add('leaving');
+    prevScreen.classList.remove('active');
+    
+    targetScreen.classList.add('active');
+    targetScreen.classList.remove('leaving');
+    
+    setTimeout(() => {
+      prevScreen.classList.remove('leaving');
+    }, 800);
+    
+    currentScreenIndex = idx;
+    updateChrome();
+    
+    // Fer scroll a dalt de tot de la nova pantalla per si de cas
+    targetScreen.scrollTop = 0;
+
+    // Carregar imatges de la pantalla actual activa
+    loadImagesForScreen(currentScreenIndex);
+    // Pre-carregar en segon pla les imatges de la següent pantalla per fluïdesa
+    if (currentScreenIndex + 1 < screens.length) {
+      loadImagesForScreen(currentScreenIndex + 1);
+    }
+  }
+
+  // Assignar navegadors data-go
+  document.querySelectorAll('[data-go]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      showScreen(parseInt(btn.dataset.go, 10));
+    });
+  });
+
+  // Botó enrere
+  backBtn.addEventListener('click', () => {
+    if (history.length) {
+      const prev = history.pop();
+      showScreen(prev, false);
+    }
+  });
+
+  // ---------- Element Prime: Joc de revelar imatge final ----------
+  const cards = document.querySelectorAll('.swatch-card');
+  const finalPhoto = document.getElementById('final-photo');
+  const progressText = document.getElementById('canvas-progress-text');
+  const finalMessage = document.getElementById('final-message');
+  const canvasTitle = document.getElementById('canvas-title');
+  const flippedSet = new Set();
+
+  cards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      const idx = card.dataset.index;
+      card.classList.toggle('flipped');
+      
+      if (card.classList.contains('flipped')) {
+        flippedSet.add(idx);
+        // Explosió de partícules localitzada damunt la targeta
+        const rect = card.getBoundingClientRect();
+        spawnClickBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      } else {
+        flippedSet.delete(idx);
+      }
+
+      const flippedCount = flippedSet.size;
+      progressText.innerText = `Pinta el llenç: ${flippedCount}/9 completat`;
+      
+      // Actualitzar el filtre de la imatge final fotofinal.png
+      const ratio = flippedCount / 9;
+      const grayscale = 100 - ratio * 100;
+      const blur = 10 - ratio * 10;
+      const opacity = 0.25 + ratio * 0.75;
+      const scale = 0.94 + ratio * 0.06;
+
+      finalPhoto.style.filter = `grayscale(${grayscale}%) blur(${blur}px)`;
+      finalPhoto.style.opacity = opacity;
+      finalPhoto.style.transform = `scale(${scale})`;
+
+      if (flippedCount === 9) {
+        setTimeout(triggerCelebration, 600);
+      } else {
+        finalPhoto.classList.remove('celebrate');
+        finalMessage.classList.remove('show');
+        canvasTitle.innerHTML = 'El llenç és nostre<span class="brush-stroke" style="width:110%"></span>';
+      }
+    });
+  });
+
+  function triggerCelebration() {
+    finalPhoto.classList.add('celebrate');
+    canvasTitle.innerHTML = 'Dibuixat amb amor! ✨<span class="brush-stroke" style="width:110%"></span>';
+    
+    // Obrir la carta d'amor final
+    finalMessage.classList.add('show');
+    
+    // Pluja de pètals / confeti intensa
+    const rect = finalPhoto.getBoundingClientRect();
+    const px = rect.left + rect.width / 2;
+    const py = rect.top + rect.height / 2;
+    
+    for (let i = 0; i < 4; i++) {
+      setTimeout(() => {
+        spawnClickBurst(px + (Math.random() * 200 - 100), py + (Math.random() * 100 - 50));
+      }, i * 300);
+    }
+    
+    // Generar flors addicionals de fons
+    for (let i = 0; i < 15; i++) {
+      setTimeout(spawnPetal, i * 150);
+    }
+  }
+
+  // ---------- Explosió de pètals i cors al fer clic ----------
+  const overlay = document.getElementById('particles-overlay');
+  const PARTICLE_SYMBOLS = ['🌸', '💖', '💕', '✨', '🌸', '❤️'];
+
+  function spawnClickBurst(x, y) {
+    const count = 8 + Math.floor(Math.random() * 6); // 8 a 14 partícules
+    
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'click-particle';
+      p.innerText = PARTICLE_SYMBOLS[Math.floor(Math.random() * PARTICLE_SYMBOLS.length)];
+      p.style.left = x + 'px';
+      p.style.top = y + 'px';
+      
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 40 + Math.random() * 70;
+      const tx = Math.cos(angle) * distance;
+      const ty = Math.sin(angle) * distance - 25; // tendència a pujar
+      
+      p.style.setProperty('--tx', `${tx}px`);
+      p.style.setProperty('--ty', `${ty}px`);
+      p.style.setProperty('--rot', `${Math.random() * 360}deg`);
+      
+      const size = 12 + Math.random() * 14;
+      p.style.fontSize = size + 'px';
+      
+      const duration = 0.8 + Math.random() * 0.7;
+      p.style.animation = `burst ${duration}s cubic-bezier(0.15, 0.85, 0.35, 1) forwards`;
+      
+      overlay.appendChild(p);
+      setTimeout(() => p.remove(), duration * 1000);
+    }
+  }
+
+  // Escoltador a tota la pantalla per donar interactivitat màgica al polsar
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.swatch-card')) return;
+    spawnClickBurst(e.clientX, e.clientY);
+  });
+
+  // ---------- Pètals caient de forma constant ----------
+  const petalLayer = document.getElementById('petals');
+  const PETAL_COLORS = ['#F6C6D4', '#F4B8C8', '#FAD0DA', '#EFC3D4', '#F8CDB6'];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function petalSVG(color) {
+    return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">` +
+      `<path d="M12 2C8 6 6 9 6 13a6 6 0 0 0 12 0c0-4-2-7-6-11z" fill="${color}"/>` +
+      `<path d="M12 4c-2 3-3 6-3 9a3 3 0 0 0 6 0c0-3-1-6-3-9z" fill="#fff" opacity=".3"/></svg>`;
+  }
+
+  function spawnPetal() {
+    if (reduceMotion) return;
+    const p = document.createElement('div');
+    p.className = 'petal';
+    
+    const size = 12 + Math.random() * 16;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    
+    const drift = (Math.random() * 100 - 50) + 'px';
+    p.style.setProperty('--drift', drift);
+    
+    const duration = 7 + Math.random() * 6; // 7 a 13 segons de caiguda
+    p.style.animation = `fall ${duration}s linear forwards`;
+    p.style.opacity = (0.5 + Math.random() * 0.4).toString();
+    p.innerHTML = petalSVG(PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)]);
+    
+    petalLayer.appendChild(p);
+    
+    setTimeout(() => p.remove(), duration * 1000 + 100);
+  }
+
+  if (!reduceMotion) {
+    for (let i = 0; i < 6; i++) {
+      setTimeout(spawnPetal, i * 700);
+    }
+    setInterval(spawnPetal, 1400);
+  }
+
+  // ---------- Inicialització ----------
+  screens[0].classList.add('active');
+  updateChrome();
+  // Carregar la primera pantalla directament al obrir
+  loadImagesForScreen(0);
+  // I pre-carregar la següent en segon pla
+  loadImagesForScreen(1);
+
+})();
+</script>
+</body>
+</html>
